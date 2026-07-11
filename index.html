@@ -7,246 +7,447 @@
 <meta name="description" content="Podnikatelský inkubátor KANOV — prostory k pronájmu, digitální hub a podpora startupů v Karlovarském kraji.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700;800;900&family=Saira+Semi+Condensed:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Saira:wght@400;500;600;700;800;900&family=Saira+Semi+Condensed:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;}
 html{scroll-behavior:smooth;}
 body{margin:0;}
 a{text-decoration:none;color:inherit;}
-.nlink{position:relative;color:#c4c9d4;font-weight:600;font-size:14px;transition:color .2s;}
-.nlink:hover{color:#fff;}
-.nlink.active{color:#ff5a6e;}
-.btn-red{background:linear-gradient(135deg,#e21330,#b3061a);color:#fff;font-weight:700;border-radius:0px;box-shadow:0 14px 34px -12px rgba(205,7,30,.7),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s,box-shadow .2s;}
+
+/* NAV links — light version */
+.nlink-l{position:relative;color:#2a3548;font-weight:600;font-size:14px;transition:color .2s;}
+.nlink-l:hover{color:#000;}
+/* NAV links — dark version */
+.nlink-d{position:relative;color:#c4c9d4;font-weight:600;font-size:14px;transition:color .2s;}
+.nlink-d:hover{color:#fff;}
+
+.btn-red{background:linear-gradient(135deg,#e21330,#b3061a);color:#fff;font-weight:700;border-radius:0;box-shadow:0 14px 34px -12px rgba(205,7,30,.7),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s,box-shadow .2s;display:inline-block;cursor:pointer;}
 .btn-red:hover{transform:translateY(-2px);box-shadow:0 20px 40px -12px rgba(205,7,30,.8),inset 0 1px 0 rgba(255,255,255,.4);}
-.btn-ghost-d{background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04));backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(255,255,255,.24);color:#fff;font-weight:600;border-radius:0px;box-shadow:inset 1px 1px 0 rgba(255,255,255,.3),inset -1px -1px 0 rgba(0,0,0,.2);transition:background .2s;}
+
+/* Ghost button — light bg */
+.btn-ghost-l{background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.42));backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);border:1px solid rgba(255,255,255,.95);color:#15233a;font-weight:600;border-radius:0;box-shadow:inset 1px 1px 0 rgba(255,255,255,.95),inset -1px -1px 0 rgba(120,150,200,.2),0 10px 26px -14px rgba(20,40,70,.3);transition:background .2s;display:inline-block;cursor:pointer;}
+.btn-ghost-l:hover{background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(255,255,255,.62));}
+
+/* Ghost button — dark bg */
+.btn-ghost-d{background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04));backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(255,255,255,.24);color:#fff;font-weight:600;border-radius:0;box-shadow:inset 1px 1px 0 rgba(255,255,255,.3),inset -1px -1px 0 rgba(0,0,0,.2);transition:background .2s;display:inline-block;cursor:pointer;}
 .btn-ghost-d:hover{background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.08));}
-.gcard-d{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.15),rgba(255,255,255,.035));backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border:1px solid rgba(255,255,255,.2);box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.34),inset -1.5px -1.5px 0 rgba(0,0,0,.25),inset 0 -28px 56px -32px rgba(120,170,255,.55),0 26px 60px -28px rgba(0,0,0,.7);transition:transform .25s,border-color .25s;}
+
+/* Glass card — light */
+.gcard-l{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(255,255,255,.58));backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(255,255,255,.96);box-shadow:0 26px 60px -26px rgba(20,40,70,.45),inset 1.5px 1.5px 0 rgba(255,255,255,.98),inset -1.5px -1.5px 0 rgba(120,150,200,.28),inset 0 -26px 50px -32px rgba(120,150,200,.4);transition:transform .25s,box-shadow .25s;}
+.gcard-l::before{content:"";position:absolute;top:-60%;left:-30%;width:85%;height:200%;background:linear-gradient(102deg,transparent,rgba(255,255,255,.72) 50%,transparent);transform:rotate(7deg);pointer-events:none;opacity:.85;transition:transform .7s ease;}
+.gcard-l:hover{transform:translateY(-5px);box-shadow:0 38px 72px -28px rgba(20,40,70,.55),inset 1.5px 1.5px 0 rgba(255,255,255,.98),inset -1.5px -1.5px 0 rgba(120,150,200,.28);}
+.gcard-l:hover::before{transform:rotate(7deg) translateX(70%);}
+.gcard-l::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s ease;background:radial-gradient(circle 200px at var(--mx,50%) var(--my,50%),rgba(255,255,255,.65),rgba(255,255,255,.12) 32%,transparent 60%);}
+.gcard-l:hover::after{opacity:.9;}
+
+/* Glass card — dark */
+.gcard-d{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04));backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border:1px solid rgba(255,255,255,.2);box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.36),inset -1.5px -1.5px 0 rgba(0,0,0,.28),inset 0 -28px 56px -32px rgba(120,170,255,.5),0 26px 60px -28px rgba(0,0,0,.7);transition:transform .25s,border-color .25s;}
 .gcard-d::before{content:"";position:absolute;top:-60%;left:-30%;width:85%;height:200%;background:linear-gradient(102deg,transparent,rgba(255,255,255,.3) 50%,transparent);transform:rotate(7deg);pointer-events:none;transition:transform .7s ease;}
-.gcard-d:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.42);}
+.gcard-d:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.44);}
 .gcard-d:hover::before{transform:rotate(7deg) translateX(70%);}
-.gcard-d::after,.glass-glare::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s ease;background:radial-gradient(circle 220px at var(--mx,50%) var(--my,50%),rgba(140,180,255,.5),rgba(140,180,255,.1) 32%,transparent 60%);}
-.gcard-d:hover::after,.glass-glare:hover::after{opacity:.7;}
+.gcard-d::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s ease;background:radial-gradient(circle 220px at var(--mx,50%) var(--my,50%),rgba(140,180,255,.5),rgba(140,180,255,.1) 32%,transparent 60%);}
+.gcard-d:hover::after{opacity:.7;}
+
+/* Glass glare (on photos) */
 .glass-glare{position:relative;overflow:hidden;}
+.glass-glare::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s ease;background:radial-gradient(circle 200px at var(--mx,50%) var(--my,50%),rgba(255,255,255,.55),rgba(255,255,255,.1) 32%,transparent 60%);}
+.glass-glare:hover::after{opacity:.85;}
+
+/* Ambient orb */
 .orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0;}
+
+/* Image zoom on hover */
 .imgz{transition:transform .6s ease;}
 .imgwrap:hover .imgz{transform:scale(1.06);}
-@media(max-width:880px){.hide-m{display:none!important;}.hero-h1{font-size:44px!important;}.sec-h2{font-size:30px!important;}.grid-m1{grid-template-columns:1fr!important;}.grid-m2{grid-template-columns:1fr 1fr!important;}.pad-m{padding-left:22px!important;padding-right:22px!important;}}
+
+/* Bebas Neue pro nadpisy */
+.hero-h1,.sec-h2{font-family:'Bebas Neue','Saira Semi Condensed','Saira',sans-serif !important;letter-spacing:.03em !important;font-weight:400 !important;}
+
+/* Section dividers */
+.sec-light{background:linear-gradient(180deg,#edf1f7 0%,#f2f6fa 50%,#edf1f7 100%);color:#15233a;}
+.sec-dark{background:#080b12;color:#eef2f8;}
+
+@media(max-width:880px){
+  .hide-m{display:none!important;}
+  .hero-h1{font-size:42px!important;}
+  .sec-h2{font-size:28px!important;}
+  .grid-m1{grid-template-columns:1fr!important;}
+  .grid-m2{grid-template-columns:1fr 1fr!important;}
+  .pad-m{padding-left:20px!important;padding-right:20px!important;}
+}
 </style>
 </head>
-<body>
-<div style="font-family:'Klavika','Saira',sans-serif;background:#080b12;color:#eef2f8;overflow-x:hidden;position:relative;">
+<body style="margin:0;padding:0;">
 
-  <!-- ambient orbs -->
-  <div class="orb" style="top:420px;right:-160px;width:560px;height:560px;background:radial-gradient(circle,rgba(80,140,220,.4),transparent 70%);"></div>
-  <div class="orb" style="top:1200px;left:-160px;width:520px;height:520px;background:radial-gradient(circle,rgba(205,7,30,.28),transparent 70%);"></div>
-  <div class="orb" style="top:2400px;right:-140px;width:520px;height:520px;background:radial-gradient(circle,rgba(120,90,255,.3),transparent 70%);"></div>
-  <div class="orb" style="top:3200px;left:-120px;width:480px;height:480px;background:radial-gradient(circle,rgba(80,140,220,.25),transparent 70%);"></div>
-
-  <!-- NAV (dark) -->
-  <div style="position:sticky;top:0;z-index:100;padding:14px 22px 0;">
-    <div class="pad-m" style="max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:13px 24px;border-radius:0px;background:rgba(255,255,255,.07);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 34px -14px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.22);">
-      <a href="index.html"><img src="assets/logo-ondark.png" alt="KANOV — Podnikatelský inkubátor" style="height:30px;display:block;"></a>
-      <div class="hide-m" style="display:flex;align-items:center;gap:28px;">
-        <a class="nlink" href="o-nas.html">O nás</a>
-        <a class="nlink" href="prostory.html">Prostory k pronájmu</a>
-        <a class="nlink" href="inovace.html">Inovace a Hub</a>
-        <a class="nlink" href="startupy.html">Startupy a Studenti</a>
-        <a class="nlink" href="kontakt.html">Kontakt</a>
+<!-- ═══════════════════════════════════════════════════
+     NAV — bílé frosted sklo
+═══════════════════════════════════════════════════ -->
+<div style="position:sticky;top:0;z-index:200;padding:14px 22px 0;background:transparent;">
+  <div class="pad-m" style="max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 24px;background:rgba(255,255,255,.72);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(255,255,255,.95);box-shadow:0 8px 32px -12px rgba(20,40,70,.18),inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(20,40,70,.06);">
+    <a href="index.html"><img src="assets/logo-onlight.png" alt="KANOV — Podnikatelský inkubátor" style="height:30px;display:block;"></a>
+    <div class="hide-m" style="display:flex;align-items:center;gap:28px;">
+      <a class="nlink-l" href="o-nas.html">O nás</a>
+      <a class="nlink-l" href="prostory.html">Prostory k pronájmu</a>
+      <a class="nlink-l" href="inovace.html">Inovace a Hub</a>
+      <a class="nlink-l" href="startupy.html">Startupy a Studenti</a>
+      <a class="nlink-l" href="kontakt.html">Kontakt</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <div class="hide-m" style="display:flex;gap:6px;font-family:'Space Mono',monospace;font-size:12px;font-weight:700;">
+        <span style="color:#15233a;">CZ</span><span style="color:#aab6c6;">DE</span><span style="color:#aab6c6;">EN</span>
       </div>
-      <div style="display:flex;align-items:center;gap:14px;">
-        <div class="hide-m" style="display:flex;gap:6px;font-family:'Space Mono',monospace;font-size:12px;font-weight:700;">
-          <span style="color:#fff;">CZ</span><span style="color:#5a6070;">DE</span><span style="color:#5a6070;">EN</span>
-        </div>
-        <a class="btn-red" href="kontakt.html" style="padding:11px 20px;font-size:14px;">Domluvit prohlídku</a>
+      <a class="btn-red" href="kontakt.html" style="padding:11px 20px;font-size:14px;">Domluvit prohlídku</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     HERO — kouřová fotka + tmavé sklo
+═══════════════════════════════════════════════════ -->
+<div style="position:relative;margin-top:-68px;background:#080b12;">
+  <div style="position:relative;height:780px;overflow:hidden;">
+    <img src="https://images.unsplash.com/photo-1554469384-e58fac16e23a?w=1900&q=80" alt="Prosklená budova" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.52;filter:saturate(.85);">
+    <!-- tmavý gradient overlay -->
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,11,18,.52) 0%,rgba(8,11,18,.15) 30%,rgba(8,11,18,.72) 70%,rgba(8,11,18,1) 100%);"></div>
+    <!-- subtilní modré světlo z rohu -->
+    <div style="position:absolute;inset:0;background:radial-gradient(circle at 78% 8%,rgba(80,140,220,.18),transparent 48%);"></div>
+    <!-- hero text -->
+    <div class="pad-m" style="position:absolute;left:0;right:0;bottom:190px;max-width:1280px;margin:0 auto;padding:0 34px;">
+      <p style="font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.2em;color:#CD071E;margin:0 0 20px;text-transform:uppercase;">Podnikatelský inkubátor · Karlovarský kraj</p>
+      <h1 class="hero-h1" style="font-family:'Klavika','Saira Semi Condensed','Saira',sans-serif;font-weight:800;font-size:76px;line-height:.97;letter-spacing:-.03em;margin:0;max-width:860px;color:#fff;">Prostor, kde z myšlenek<br>rostou <span style="color:#ff3b54;">inovace</span>.</h1>
+      <p style="font-size:18px;line-height:1.62;color:#aab0bd;margin:26px 0 34px;max-width:520px;">Prosklené kanceláře a haly k pronájmu, digitální hub a podpora startupů — v Karlových Varech a v Chebu.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a class="btn-red" href="kontakt.html" style="padding:16px 32px;font-size:15px;">Domluvit prohlídku</a>
+        <a class="btn-ghost-d" href="prostory.html" style="padding:16px 32px;font-size:15px;">Volné prostory →</a>
       </div>
     </div>
   </div>
 
-  <!-- HERO -->
-  <div style="position:relative;margin-top:-78px;">
-    <div style="position:relative;height:760px;overflow:hidden;">
-      <img src="https://images.unsplash.com/photo-1554469384-e58fac16e23a?w=1900&q=80" alt="Prosklená budova" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;">
-      <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,11,18,.55) 0%,rgba(8,11,18,.2) 28%,rgba(8,11,18,.75) 68%,rgba(8,11,18,1) 100%);"></div>
-      <div style="position:absolute;inset:0;background:radial-gradient(circle at 80% 10%,rgba(80,140,220,.18),transparent 46%);"></div>
-      <div class="pad-m" style="position:absolute;left:0;right:0;bottom:170px;max-width:1280px;margin:0 auto;padding:0 34px;">
-        <p style="font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.2em;color:#CD071E;margin:0 0 20px;text-transform:uppercase;">Podnikatelský inkubátor · Karlovarský kraj</p>
-        <h1 class="hero-h1" style="font-family:'Klavika','Saira Semi Condensed','Saira',sans-serif;font-weight:800;font-size:74px;line-height:.98;letter-spacing:-.03em;margin:0;max-width:840px;">Prostor, kde z myšlenek<br>rostou <span style="color:#ff3b54;">inovace</span>.</h1>
-        <p style="font-size:18px;line-height:1.6;color:#aab0bd;margin:26px 0 32px;max-width:520px;">Prosklené kanceláře a haly k pronájmu, digitální hub a podpora startupů — v Karlových Varech a v Chebu, na jednom místě.</p>
-        <div style="display:flex;gap:14px;flex-wrap:wrap;">
-          <a class="btn-red" href="kontakt.html" style="padding:16px 30px;font-size:15px;">Domluvit prohlídku</a>
-          <a class="btn-ghost-d" href="prostory.html" style="padding:16px 30px;font-size:15px;">Volné prostory →</a>
-        </div>
-      </div>
+  <!-- stat cards — dark glass, překrývají přechod hero→světlá -->
+  <div class="pad-m grid-m2" style="position:relative;margin-top:-88px;z-index:5;max-width:1280px;margin-left:auto;margin-right:auto;padding:0 34px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;">
+    <div class="gcard-d" style="padding:24px 26px;">
+      <div style="font-size:38px;font-weight:800;color:#fff;">2</div>
+      <div style="font-size:12px;color:#9aa0ad;margin-top:4px;font-weight:600;letter-spacing:.03em;">pobočky · KV · Cheb</div>
     </div>
-    <!-- floating glass stat cards -->
-    <div class="pad-m grid-m2" style="position:relative;margin-top:-92px;z-index:5;max-width:1280px;margin-left:auto;margin-right:auto;padding:0 34px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;">
-      <div class="gcard-d" style="border-radius:0px;padding:22px 24px;"><div style="font-size:36px;font-weight:800;">2</div><div style="font-size:12.5px;color:#9aa0ad;margin-top:3px;">pobočky · Karlovy Vary · Cheb</div></div>
-      <div class="gcard-d" style="border-radius:0px;padding:22px 24px;"><div style="font-size:36px;font-weight:800;">2 320<span style="font-size:16px;color:#ff5a6e;"> m²</span></div><div style="font-size:12.5px;color:#9aa0ad;margin-top:3px;">prostor v pobočce Cheb</div></div>
-      <div class="gcard-d" style="border-radius:0px;padding:22px 24px;"><div style="font-size:36px;font-weight:800;">40+</div><div style="font-size:12.5px;color:#9aa0ad;margin-top:3px;">kanceláří k pronájmu</div></div>
-      <div class="gcard-d" style="border-radius:0px;padding:22px 24px;"><div style="font-size:36px;font-weight:800;">150<span style="font-size:16px;color:#ff5a6e;"> Kč</span></div><div style="font-size:12.5px;color:#9aa0ad;margin-top:3px;">za m² / měsíc od</div></div>
+    <div class="gcard-d" style="padding:24px 26px;">
+      <div style="font-size:38px;font-weight:800;color:#fff;">2 320<span style="font-size:16px;color:#ff5a6e;"> m²</span></div>
+      <div style="font-size:12px;color:#9aa0ad;margin-top:4px;font-weight:600;">prostor v pobočce Cheb</div>
+    </div>
+    <div class="gcard-d" style="padding:24px 26px;">
+      <div style="font-size:38px;font-weight:800;color:#fff;">40+</div>
+      <div style="font-size:12px;color:#9aa0ad;margin-top:4px;font-weight:600;">kanceláří k pronájmu</div>
+    </div>
+    <div class="gcard-d" style="padding:24px 26px;">
+      <div style="font-size:38px;font-weight:800;color:#fff;">150<span style="font-size:16px;color:#ff5a6e;"> Kč</span></div>
+      <div style="font-size:12px;color:#9aa0ad;margin-top:4px;font-weight:600;">za m² / měsíc od</div>
     </div>
   </div>
+</div>
 
-  <!-- INTRO + LOCATIONS -->
-  <div class="pad-m" style="position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:90px 34px 20px;">
-    <div class="grid-m1" style="display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:end;">
+<!-- ═══════════════════════════════════════════════════
+     INTRO + LOKACE — světlá sekce
+═══════════════════════════════════════════════════ -->
+<div class="sec-light" style="position:relative;overflow:hidden;">
+  <!-- orby pro skleněné efekty -->
+  <div class="orb" style="top:60px;right:-120px;width:480px;height:480px;background:radial-gradient(circle,rgba(120,160,255,.35),transparent 70%);"></div>
+  <div class="orb" style="top:320px;left:-100px;width:360px;height:360px;background:radial-gradient(circle,rgba(205,7,30,.12),transparent 70%);"></div>
+
+  <div class="pad-m" style="position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:100px 34px 24px;">
+    <div class="grid-m1" style="display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:end;">
       <div>
-        <div style="width:48px;height:5px;background:#CD071E;margin-bottom:26px;border-radius:2px;"></div>
-        <h2 class="sec-h2" style="font-weight:800;font-size:42px;line-height:1.08;letter-spacing:-.02em;margin:0;">Inovační infrastruktura<br>Karlovarského kraje.</h2>
+        <div style="width:48px;height:4px;background:#CD071E;margin-bottom:24px;border-radius:2px;"></div>
+        <h2 class="sec-h2" style="font-weight:800;font-size:44px;line-height:1.06;letter-spacing:-.025em;margin:0;color:#0e1b2e;">Inovační infrastruktura<br>Karlovarského kraje.</h2>
       </div>
-      <p style="font-size:16.5px;line-height:1.7;color:#aab0bd;margin:0;">Podnikatelský inkubátor KANOV nabízí inovativním a začínajícím firmám chráněné prostředí, které usnadní start podnikání — a pomáhá z nich budovat stabilní součást ekonomiky kraje.</p>
+      <p style="font-size:16.5px;line-height:1.72;color:#46566c;margin:0;">Podnikatelský inkubátor KANOV nabízí inovativním a začínajícím firmám chráněné prostředí, které usnadní start podnikání — a pomáhá z nich budovat stabilní součást ekonomiky kraje.</p>
     </div>
-    <div class="grid-m1" style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:44px;">
-      <div class="imgwrap" style="position:relative;border-radius:0px;overflow:hidden;height:260px;"><img class="imgz" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1000&q=80" style="width:100%;height:100%;object-fit:cover;"><div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,11,18,.88),transparent 58%);"></div><div style="position:absolute;left:24px;bottom:20px;color:#fff;"><span style="background:#CD071E;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;">CENTRÁLA</span><div style="font-size:24px;font-weight:800;margin-top:9px;">Karlovy Vary</div><p style="font-size:13px;color:#9aa0ad;margin:4px 0 0;">Kanceláře, coworking, Kavéra</p></div></div>
-      <div class="imgwrap" style="position:relative;border-radius:0px;overflow:hidden;height:260px;"><img class="imgz" src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1000&q=80" style="width:100%;height:100%;object-fit:cover;"><div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,11,18,.88),transparent 58%);"></div><div style="position:absolute;left:24px;bottom:20px;color:#fff;"><span style="background:rgba(255,255,255,.15);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;">NOVÁ BUDOVA · 2022</span><div style="font-size:24px;font-weight:800;margin-top:9px;">Cheb</div><p style="font-size:13px;color:#9aa0ad;margin:4px 0 0;">Sál, Kavéra, moderní zázemí</p></div></div>
+
+    <!-- lokace -->
+    <div class="grid-m1" style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:48px;">
+      <div class="imgwrap" style="position:relative;overflow:hidden;height:280px;">
+        <img class="imgz" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1000&q=80" style="width:100%;height:100%;object-fit:cover;">
+        <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,18,30,.88),rgba(10,18,30,.2) 55%,transparent 100%);"></div>
+        <!-- glass info badge -->
+        <div style="position:absolute;top:18px;left:18px;" class="glass-glare">
+          <div style="background:rgba(255,255,255,.18);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.36);padding:6px 14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4);">
+            <span style="font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.1em;color:#fff;">CENTRÁLA</span>
+          </div>
+        </div>
+        <div style="position:absolute;left:22px;bottom:22px;color:#fff;">
+          <div style="font-size:26px;font-weight:800;">Karlovy Vary</div>
+          <p style="font-size:13px;color:#c0c8d4;margin:5px 0 0;">Kanceláře, coworking, Kavéra</p>
+        </div>
+      </div>
+      <div class="imgwrap" style="position:relative;overflow:hidden;height:280px;">
+        <img class="imgz" src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1000&q=80" style="width:100%;height:100%;object-fit:cover;">
+        <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,18,30,.88),rgba(10,18,30,.2) 55%,transparent 100%);"></div>
+        <div style="position:absolute;top:18px;left:18px;" class="glass-glare">
+          <div style="background:rgba(255,255,255,.18);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.36);padding:6px 14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4);">
+            <span style="font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.1em;color:#fff;">NOVÁ BUDOVA · 2022</span>
+          </div>
+        </div>
+        <div style="position:absolute;left:22px;bottom:22px;color:#fff;">
+          <div style="font-size:26px;font-weight:800;">Cheb</div>
+          <p style="font-size:13px;color:#c0c8d4;margin:5px 0 0;">Sál, Kavéra, moderní zázemí</p>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- PRONÁJEM PROSTOR -->
-  <div class="pad-m" style="position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:84px 34px 40px;">
-    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:30px;flex-wrap:wrap;gap:16px;">
+  <!-- PRONÁJEM PROSTOR (světlá sekce) -->
+  <div class="pad-m" style="position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:80px 34px 56px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:32px;flex-wrap:wrap;gap:16px;">
       <div>
         <p style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.16em;color:#CD071E;margin:0 0 12px;text-transform:uppercase;">01 — Pronájem prostor</p>
-        <h2 class="sec-h2" style="font-weight:800;font-size:40px;letter-spacing:-.02em;margin:0;">Prostory na míru vašemu růstu</h2>
+        <h2 class="sec-h2" style="font-weight:800;font-size:40px;letter-spacing:-.022em;margin:0;color:#0e1b2e;">Prostory na míru vašemu růstu</h2>
       </div>
       <a href="prostory.html" style="font-size:14px;color:#CD071E;font-weight:700;">Všechny prostory →</a>
     </div>
+
     <div class="grid-m2" style="display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:16px;">
-      <div class="imgwrap" style="position:relative;border-radius:0px;overflow:hidden;min-height:380px;">
+      <!-- velká foto -->
+      <div class="imgwrap" style="position:relative;overflow:hidden;min-height:400px;">
         <img class="imgz" src="https://images.unsplash.com/photo-1431540015161-0bf868a2d407?w=1000&q=80" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
-        <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,11,18,.9),transparent 55%);"></div>
-        <div style="position:absolute;left:26px;right:26px;bottom:24px;color:#fff;"><div style="font-size:26px;font-weight:800;">Kanceláře &amp; coworking</div><p style="font-size:14.5px;color:#9aa0ad;margin:8px 0 0;line-height:1.5;">16–53 m², plně vybavené, vzduchotechnika s rekuperací a výhledem do kraje.</p></div>
+        <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,18,30,.88),transparent 52%);"></div>
+        <div style="position:absolute;left:26px;right:26px;bottom:26px;color:#fff;">
+          <div style="font-size:26px;font-weight:800;">Kanceláře &amp; coworking</div>
+          <p style="font-size:14px;color:#c0c8d4;margin:8px 0 0;line-height:1.55;">16–53 m², plně vybavené, vzduchotechnika s rekuperací a výhledem do kraje.</p>
+        </div>
       </div>
-      <div class="imgwrap" style="position:relative;border-radius:0px;overflow:hidden;min-height:380px;">
+      <!-- střední foto -->
+      <div class="imgwrap" style="position:relative;overflow:hidden;min-height:400px;">
         <img class="imgz" src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
-        <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,11,18,.9),transparent 55%);"></div>
-        <div style="position:absolute;left:22px;right:22px;bottom:22px;color:#fff;"><div style="font-size:22px;font-weight:800;">Sklady &amp; výroba</div><p style="font-size:13.5px;color:#9aa0ad;margin:7px 0 0;line-height:1.5;">Flexibilní haly pro lehkou výrobu a logistiku.</p></div>
+        <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,18,30,.88),transparent 52%);"></div>
+        <div style="position:absolute;left:22px;right:22px;bottom:24px;color:#fff;">
+          <div style="font-size:22px;font-weight:800;">Sklady &amp; výroba</div>
+          <p style="font-size:13.5px;color:#c0c8d4;margin:7px 0 0;line-height:1.5;">Flexibilní haly pro lehkou výrobu a logistiku.</p>
+        </div>
       </div>
+      <!-- dvě skleněné karty -->
       <div style="display:grid;grid-template-rows:1fr 1fr;gap:16px;">
-        <div class="gcard-d" style="border-radius:0px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;">
-          <span style="font-family:'Space Mono',monospace;font-size:11px;color:#CD071E;letter-spacing:.1em;">KONFERENČNÍ SÁL</span>
-          <div><div style="font-size:22px;font-weight:800;">Sál pro 50 osob</div><p style="font-size:13px;color:#9aa0ad;margin:6px 0 0;">2 000 Kč/den · catering na míru</p></div>
+        <div class="gcard-l" style="padding:28px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <span style="font-family:'Space Mono',monospace;font-size:10px;color:#CD071E;letter-spacing:.12em;text-transform:uppercase;">Konferenční sál</span>
+            <div style="font-size:23px;font-weight:800;color:#0e1b2e;margin-top:12px;">Sál pro 50 osob</div>
+          </div>
+          <p style="font-size:13px;color:#5a6b82;margin:0;line-height:1.5;">2 000 Kč/den · catering na míru</p>
         </div>
-        <div class="glass-glare" style="position:relative;overflow:hidden;border-radius:0px;padding:26px;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03));backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 18px 44px -24px rgba(0,0,0,.6);color:#fff;display:flex;flex-direction:column;justify-content:space-between;">
-          <div style="position:absolute;top:-50%;left:-30%;width:80%;height:200%;background:linear-gradient(105deg,transparent,rgba(180,210,255,.18) 50%,transparent);transform:rotate(8deg);pointer-events:none;"></div>
-          <span style="position:relative;font-family:'Space Mono',monospace;font-size:11px;color:#9fc2ed;letter-spacing:.1em;">KAVÉRA · KAVÁRNA V BUDOVĚ</span>
-          <div style="position:relative;"><div style="font-size:22px;font-weight:800;">Kavéra</div><p style="font-size:13px;color:#9aa0ad;margin:6px 0 0;">Káva, schůzky i relax — free wifi</p></div>
+        <div class="gcard-l" style="padding:28px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <span style="font-family:'Space Mono',monospace;font-size:10px;color:#CD071E;letter-spacing:.12em;text-transform:uppercase;">Kavárna v budově</span>
+            <div style="font-size:23px;font-weight:800;color:#0e1b2e;margin-top:12px;">Kavéra</div>
+          </div>
+          <p style="font-size:13px;color:#5a6b82;margin:0;line-height:1.5;">Káva, schůzky i relax — free wifi</p>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- INOVACE & DIGITÁLNÍ HUB — vizuálně odlišená sekce -->
-  <div style="position:relative;margin-top:70px;overflow:hidden;">
-    <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(80,140,220,.12),rgba(120,90,255,.08));border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);"></div>
-    <div class="pad-m" style="position:relative;max-width:1280px;margin:0 auto;padding:88px 34px 92px;">
-      <div class="grid-m1" style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;">
+    <!-- 3 skleněné info karty pod tím -->
+    <div class="grid-m2" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px;">
+      <div class="gcard-l" style="padding:24px 28px;display:flex;align-items:center;gap:20px;">
+        <div style="font-size:32px;line-height:1;">🏢</div>
         <div>
-          <div style="display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:8px 16px;margin-bottom:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2);"><span style="width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 10px #3ddc84;"></span><span style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.12em;">DIGITÁLNÍ HUB · ONLINE</span></div>
-          <h2 class="sec-h2" style="font-family:'Klavika','Saira Semi Condensed','Saira',sans-serif;font-weight:800;font-size:46px;line-height:.98;letter-spacing:-.02em;margin:0;">Kde se kraj napojuje<br>na <span style="color:#ff3b54;">budoucnost</span>.</h2>
-          <p style="font-size:16.5px;line-height:1.65;color:#aab0bd;margin:24px 0 30px;max-width:480px;">Inovační technologie, výzkum a digitální hub pod jednou prosklenou střechou. Propojujeme startupy, univerzity a firmy Karlovarského kraje.</p>
-          <a class="btn-ghost-d" href="inovace.html" style="display:inline-block;padding:15px 28px;font-size:15px;">Více o digitálním hubu →</a>
+          <div style="font-size:14px;font-weight:800;color:#0e1b2e;">Krátkodobé i dlouhodobé</div>
+          <p style="font-size:13px;color:#5a6b82;margin:3px 0 0;">Smlouvy od 1 měsíce</p>
         </div>
-        <div class="grid-m2" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-          <div class="gcard-d" style="border-radius:0px;padding:26px;"><div style="font-size:30px;font-weight:800;">∞</div><div style="font-size:17px;font-weight:700;margin-top:14px;">Inovační technologie</div><p style="font-size:13px;color:#9aa0ad;margin:6px 0 0;line-height:1.5;">Vývoj, výzkum a transfer do praxe.</p></div>
-          <div class="gcard-d" style="border-radius:0px;padding:26px;"><div style="font-size:30px;font-weight:800;">↗</div><div style="font-size:17px;font-weight:700;margin-top:14px;">Akcelerace</div><p style="font-size:13px;color:#9aa0ad;margin:6px 0 0;line-height:1.5;">Mentoring a kapitál vědění.</p></div>
-          <div class="gcard-d" style="border-radius:0px;padding:26px;"><div style="font-size:30px;font-weight:800;">⌘</div><div style="font-size:17px;font-weight:700;margin-top:14px;">Digitální hub</div><p style="font-size:13px;color:#9aa0ad;margin:6px 0 0;line-height:1.5;">Páteř digitalizace regionu.</p></div>
-          <div style="border-radius:0px;padding:26px;background:linear-gradient(180deg,rgba(205,7,30,.32),rgba(205,7,30,.08));backdrop-filter:blur(14px);border:1px solid rgba(255,90,110,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);"><div style="font-size:30px;font-weight:800;color:#ff8a98;">⬡</div><div style="font-size:17px;font-weight:700;margin-top:14px;">Univerzity CZ + DE</div><p style="font-size:13px;color:#e0b4ba;margin:6px 0 0;line-height:1.5;">Přeshraniční spolupráce.</p></div>
+      </div>
+      <div class="gcard-l" style="padding:24px 28px;display:flex;align-items:center;gap:20px;">
+        <div style="font-size:32px;line-height:1;">📶</div>
+        <div>
+          <div style="font-size:14px;font-weight:800;color:#0e1b2e;">Internet &amp; infrastruktura</div>
+          <p style="font-size:13px;color:#5a6b82;margin:3px 0 0;">Optika, záloha, serverovna</p>
+        </div>
+      </div>
+      <div class="gcard-l" style="padding:24px 28px;display:flex;align-items:center;gap:20px;">
+        <div style="font-size:32px;line-height:1;">🤝</div>
+        <div>
+          <div style="font-size:14px;font-weight:800;color:#0e1b2e;">Podpora podnikání</div>
+          <p style="font-size:13px;color:#5a6b82;margin:3px 0 0;">Mentoring a poradenství</p>
         </div>
       </div>
     </div>
   </div>
+</div>
 
-  <!-- STARTUPY & STUDENTI -->
-  <div class="pad-m" style="position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:88px 34px 40px;">
-    <div class="grid-m1" style="display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center;">
-      <div class="imgwrap" style="position:relative;border-radius:0px;overflow:hidden;min-height:420px;">
-        <img class="imgz" src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=1000&q=80" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8;">
-        <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,11,18,.7),transparent 60%);"></div>
-        <div class="glass-glare" style="position:absolute;left:-1px;bottom:24px;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.15),rgba(255,255,255,.04));backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.22);border-radius:0px;padding:20px 26px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 18px 40px -20px rgba(0,0,0,.6);max-width:280px;color:#fff;">
-          <div style="font-family:'Space Mono',monospace;font-size:11px;color:#ff8a98;letter-spacing:.1em;">PRO ZAČÍNAJÍCÍ</div>
-          <div style="font-size:19px;font-weight:800;margin-top:7px;line-height:1.25;">Od studentského nápadu k firmě</div>
+<!-- ═══════════════════════════════════════════════════
+     INOVACE & DIGITÁLNÍ HUB — tmavá sekce
+═══════════════════════════════════════════════════ -->
+<div class="sec-dark" style="position:relative;overflow:hidden;">
+  <div class="orb" style="top:80px;right:-140px;width:540px;height:540px;background:radial-gradient(circle,rgba(80,140,220,.38),transparent 70%);"></div>
+  <div class="orb" style="top:300px;left:-120px;width:440px;height:440px;background:radial-gradient(circle,rgba(205,7,30,.22),transparent 70%);"></div>
+  <div class="orb" style="bottom:80px;right:30%;width:360px;height:360px;background:radial-gradient(circle,rgba(120,90,255,.2),transparent 70%);"></div>
+
+  <div class="pad-m" style="position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:96px 34px 96px;">
+    <div class="grid-m1" style="display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;">
+      <div>
+        <!-- živý badge -->
+        <div style="display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16);padding:8px 16px;margin-bottom:28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2);">
+          <span style="width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 10px #3ddc84;"></span>
+          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;color:#eef2f8;">DIGITÁLNÍ HUB · ONLINE</span>
+        </div>
+        <h2 class="sec-h2" style="font-family:'Klavika','Saira Semi Condensed','Saira',sans-serif;font-weight:800;font-size:48px;line-height:.97;letter-spacing:-.025em;margin:0;color:#fff;">Kde se kraj napojuje<br>na <span style="color:#ff3b54;">budoucnost</span>.</h2>
+        <p style="font-size:16.5px;line-height:1.68;color:#aab0bd;margin:26px 0 32px;max-width:460px;">Inovační technologie, výzkum a digitalizace pod jednou prosklenou střechou. Propojujeme startupy, univerzity a firmy Karlovarského kraje.</p>
+        <a class="btn-ghost-d" href="inovace.html" style="padding:15px 30px;font-size:15px;">Více o digitálním hubu →</a>
+      </div>
+
+      <!-- 4 dark glass karty -->
+      <div class="grid-m2" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div class="gcard-d" style="padding:28px;">
+          <div style="font-size:28px;font-weight:800;color:#fff;">∞</div>
+          <div style="font-size:16px;font-weight:700;color:#fff;margin-top:14px;">Inovační technologie</div>
+          <p style="font-size:13px;color:#9aa0ad;margin:7px 0 0;line-height:1.5;">Vývoj, výzkum a transfer do praxe.</p>
+        </div>
+        <div class="gcard-d" style="padding:28px;">
+          <div style="font-size:28px;font-weight:800;color:#fff;">↗</div>
+          <div style="font-size:16px;font-weight:700;color:#fff;margin-top:14px;">Akcelerace</div>
+          <p style="font-size:13px;color:#9aa0ad;margin:7px 0 0;line-height:1.5;">Mentoring a kapitál vědění.</p>
+        </div>
+        <div class="gcard-d" style="padding:28px;">
+          <div style="font-size:28px;font-weight:800;color:#fff;">⌘</div>
+          <div style="font-size:16px;font-weight:700;color:#fff;margin-top:14px;">Digitální hub</div>
+          <p style="font-size:13px;color:#9aa0ad;margin:7px 0 0;line-height:1.5;">Páteř digitalizace regionu.</p>
+        </div>
+        <div style="padding:28px;background:linear-gradient(160deg,rgba(205,7,30,.3),rgba(205,7,30,.06));backdrop-filter:blur(14px);border:1px solid rgba(255,90,110,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.18);">
+          <div style="font-size:28px;font-weight:800;color:#ff8a98;">⬡</div>
+          <div style="font-size:16px;font-weight:700;color:#fff;margin-top:14px;">Univerzity CZ+DE</div>
+          <p style="font-size:13px;color:#e0b4ba;margin:7px 0 0;line-height:1.5;">Přeshraniční spolupráce.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     STARTUPY & STUDENTI — světlá sekce
+═══════════════════════════════════════════════════ -->
+<div class="sec-light" style="position:relative;overflow:hidden;">
+  <div class="orb" style="top:40px;left:-80px;width:420px;height:420px;background:radial-gradient(circle,rgba(120,160,255,.28),transparent 70%);"></div>
+  <div class="orb" style="bottom:40px;right:-80px;width:380px;height:380px;background:radial-gradient(circle,rgba(205,7,30,.1),transparent 70%);"></div>
+
+  <div class="pad-m" style="position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:96px 34px 80px;">
+    <div class="grid-m1" style="display:grid;grid-template-columns:1fr 1.2fr;gap:52px;align-items:center;">
+      <!-- foto se skleněnou kartičkou -->
+      <div style="position:relative;">
+        <div class="imgwrap" style="position:relative;overflow:hidden;min-height:440px;">
+          <img class="imgz" src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=1000&q=80" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,18,30,.55),transparent 65%);"></div>
+        </div>
+        <!-- glass overlay karta přes fotku -->
+        <div class="glass-glare" style="position:absolute;left:-1px;bottom:28px;right:60px;background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(255,255,255,.5));backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);border:1px solid rgba(255,255,255,.92);padding:22px 28px;box-shadow:0 20px 48px -20px rgba(20,40,70,.4),inset 0 1.5px 0 rgba(255,255,255,.98),inset 1.5px 0 0 rgba(255,255,255,.7);">
+          <div style="font-family:'Space Mono',monospace;font-size:10px;color:#CD071E;letter-spacing:.12em;text-transform:uppercase;">Pro začínající</div>
+          <div style="font-size:20px;font-weight:800;margin-top:9px;line-height:1.22;color:#0e1b2e;">Od studentského nápadu<br>k první firmě</div>
+        </div>
+      </div>
+
+      <!-- text + karty -->
+      <div>
+        <p style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.16em;color:#CD071E;margin:0 0 12px;text-transform:uppercase;">02 — Startupy &amp; studenti</p>
+        <h2 class="sec-h2" style="font-weight:800;font-size:40px;letter-spacing:-.022em;margin:0;line-height:1.04;color:#0e1b2e;">Podpora pro odvážné nápady</h2>
+        <p style="font-size:16.5px;line-height:1.72;color:#46566c;margin:22px 0 30px;">Profesionální mentoring, právní, finanční i marketingové poradenství a komunita, která pomáhá nápadům dospět v životaschopné podniky.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <div class="gcard-l" style="padding:20px 22px;">
+            <div style="font-size:14px;font-weight:800;color:#0e1b2e;">Mentoring</div>
+            <p style="font-size:13px;color:#5a6b82;margin:5px 0 0;line-height:1.45;">Odborníci ze zasídlených firem</p>
+          </div>
+          <div class="gcard-l" style="padding:20px 22px;">
+            <div style="font-size:14px;font-weight:800;color:#0e1b2e;">Poradenství</div>
+            <p style="font-size:13px;color:#5a6b82;margin:5px 0 0;line-height:1.45;">Právo, finance, marketing, HR</p>
+          </div>
+          <div class="gcard-l" style="padding:20px 22px;">
+            <div style="font-size:14px;font-weight:800;color:#0e1b2e;">Komunita</div>
+            <p style="font-size:13px;color:#5a6b82;margin:5px 0 0;line-height:1.45;">Networking a zasídlené firmy</p>
+          </div>
+          <div class="gcard-l" style="padding:20px 22px;">
+            <div style="font-size:14px;font-weight:800;color:#0e1b2e;">Studentské projekty</div>
+            <p style="font-size:13px;color:#5a6b82;margin:5px 0 0;line-height:1.45;">Spolupráce se školami v kraji</p>
+          </div>
+        </div>
+        <a class="btn-red" href="startupy.html" style="display:inline-block;margin-top:28px;padding:15px 30px;font-size:15px;">Zjistit více →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     CTA — tmavá sekce s fotkou
+═══════════════════════════════════════════════════ -->
+<div class="sec-dark" style="position:relative;overflow:hidden;">
+  <div class="pad-m" style="max-width:1280px;margin:0 auto;padding:80px 34px;">
+    <div style="position:relative;overflow:hidden;">
+      <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=1600&q=80" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.44;filter:saturate(.8);">
+      <div style="position:absolute;inset:0;background:linear-gradient(120deg,rgba(8,11,18,.96),rgba(8,11,18,.55));"></div>
+      <!-- skleněný dekorativní panel vpravo -->
+      <div style="position:absolute;right:0;top:0;bottom:0;width:38%;background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.02));backdrop-filter:blur(12px);border-left:1px solid rgba(255,255,255,.12);box-shadow:inset 1px 0 0 rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;" class="hide-m">
+        <div style="text-align:center;color:rgba(255,255,255,.35);">
+          <div style="font-size:56px;font-weight:800;line-height:1;">→</div>
+          <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;margin-top:10px;">DOMLUVIT PROHLÍDKU</div>
+        </div>
+      </div>
+      <div class="pad-m" style="position:relative;padding:72px 56px;max-width:600px;">
+        <p style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.16em;color:#ff8a98;margin:0 0 16px;text-transform:uppercase;">Je čas na prostor se projevit</p>
+        <h2 class="sec-h2" style="font-family:'Klavika','Saira Semi Condensed','Saira',sans-serif;font-weight:800;font-size:42px;letter-spacing:-.025em;margin:0;line-height:.98;color:#fff;">Pojďte se k nám<br>podívat.</h2>
+        <p style="font-size:16px;color:#aab0bd;margin:18px 0 32px;max-width:440px;line-height:1.65;">Provedeme vás pobočkou, ukážeme volné prostory a navrhneme řešení na míru vašemu podnikání.</p>
+        <a class="btn-red" href="kontakt.html" style="padding:18px 36px;font-size:16px;">Domluvit prohlídku →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     FOOTER — tmavý
+═══════════════════════════════════════════════════ -->
+<div style="background:#04060c;color:#fff;border-top:1px solid rgba(255,255,255,.07);">
+  <div class="pad-m" style="max-width:1280px;margin:0 auto;padding:72px 34px 40px;">
+    <div class="grid-m1" style="display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;">
+      <div>
+        <img src="assets/logo-ondark.png" alt="KANOV" style="height:32px;display:block;margin-bottom:20px;">
+        <p style="font-size:14px;line-height:1.72;color:#8a90a0;max-width:290px;">Inovační infrastruktura Karlovarského kraje. Prostory k pronájmu, digitální hub a podpora startupů ve dvou městech kraje.</p>
+      </div>
+      <div>
+        <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.14em;color:#6b7180;text-transform:uppercase;margin-bottom:16px;">Web</div>
+        <div style="display:flex;flex-direction:column;gap:12px;font-size:14px;color:#c4c9d4;">
+          <a href="prostory.html" style="transition:color .15s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#c4c9d4'">Pronájem prostor</a>
+          <a href="startupy.html" style="transition:color .15s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#c4c9d4'">Startupy &amp; studenti</a>
+          <a href="inovace.html" style="transition:color .15s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#c4c9d4'">Inovace &amp; hub</a>
+          <a href="o-nas.html" style="transition:color .15s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#c4c9d4'">O nás</a>
+          <a href="kontakt.html" style="transition:color .15s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#c4c9d4'">Kontakt</a>
         </div>
       </div>
       <div>
-        <p style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.16em;color:#CD071E;margin:0 0 12px;text-transform:uppercase;">02 — Startupy &amp; studenti</p>
-        <h2 class="sec-h2" style="font-weight:800;font-size:40px;letter-spacing:-.02em;margin:0;line-height:1.05;">Podpora pro odvážné nápady</h2>
-        <p style="font-size:16.5px;line-height:1.7;color:#aab0bd;margin:22px 0 28px;">Profesionální mentoring od odborníků ze zasídlených firem, právní, finanční i marketingové poradenství a komunita, která pomáhá nápadům dospět v životaschopné podniky.</p>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-          <div class="gcard-d" style="border-radius:0px;padding:18px 20px;"><div style="font-size:15px;font-weight:800;">Mentoring</div><p style="font-size:13px;color:#9aa0ad;margin:4px 0 0;">Vlastní odborníci i externí partneři</p></div>
-          <div class="gcard-d" style="border-radius:0px;padding:18px 20px;"><div style="font-size:15px;font-weight:800;">Poradenství</div><p style="font-size:13px;color:#9aa0ad;margin:4px 0 0;">Právo, finance, marketing, HR</p></div>
-          <div class="gcard-d" style="border-radius:0px;padding:18px 20px;"><div style="font-size:15px;font-weight:800;">Komunita</div><p style="font-size:13px;color:#9aa0ad;margin:4px 0 0;">Networking se zasídlenými firmami</p></div>
-          <div class="gcard-d" style="border-radius:0px;padding:18px 20px;"><div style="font-size:15px;font-weight:800;">Studentské projekty</div><p style="font-size:13px;color:#9aa0ad;margin:4px 0 0;">Spolupráce se školami v kraji</p></div>
+        <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.14em;color:#6b7180;text-transform:uppercase;margin-bottom:16px;">Pobočky</div>
+        <div style="display:flex;flex-direction:column;gap:12px;font-size:14px;color:#c4c9d4;">
+          <span>Karlovy Vary — centrála</span>
+          <span>Cheb</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.14em;color:#6b7180;text-transform:uppercase;margin-bottom:16px;">Kontakt</div>
+        <div style="display:flex;flex-direction:column;gap:12px;font-size:14px;color:#c4c9d4;">
+          <span>Závodní 278, 360 18 Karlovy Vary</span>
+          <a href="mailto:info@kanov.cz" style="color:#c4c9d4;transition:color .15s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#c4c9d4'">info@kanov.cz</a>
+          <span>www.kanov.cz</span>
+        </div>
+        <div style="display:flex;gap:6px;font-family:'Space Mono',monospace;font-size:12px;font-weight:700;margin-top:18px;">
+          <span style="color:#fff;">CZ</span><span style="color:#5a6070;">DE</span><span style="color:#5a6070;">EN</span>
         </div>
       </div>
     </div>
-  </div>
-
-  <!-- CTA -->
-  <div class="pad-m" style="max-width:1280px;margin:70px auto 0;padding:0 34px;">
-    <div style="position:relative;border-radius:0px;overflow:hidden;">
-      <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=1600&q=80" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;">
-      <div style="position:absolute;inset:0;background:linear-gradient(120deg,rgba(8,11,18,.95),rgba(8,11,18,.6));"></div>
-      <div class="pad-m" style="position:relative;padding:72px 56px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;">
-        <div style="color:#fff;">
-          <p style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.16em;color:#ff8a98;margin:0 0 14px;text-transform:uppercase;">Je čas na prostor se projevit</p>
-          <h2 class="sec-h2" style="font-family:'Klavika','Saira Semi Condensed','Saira',sans-serif;font-weight:800;font-size:40px;letter-spacing:-.02em;margin:0;line-height:1.0;">Pojďte se k nám podívat.</h2>
-          <p style="font-size:16px;color:#aab0bd;margin:16px 0 0;max-width:480px;">Provedeme vás pobočkou, ukážeme volné prostory a navrhneme řešení na míru vašemu podnikání.</p>
-        </div>
-        <a class="btn-red" href="kontakt.html" style="padding:18px 34px;font-size:16px;white-space:nowrap;">Domluvit prohlídku →</a>
-      </div>
+    <div style="border-top:1px solid rgba(255,255,255,.07);margin-top:52px;padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:#6b7180;">
+      <span>© 2026 Podnikatelský inkubátor KANOV</span>
+      <span>Posilujeme inovační potenciál Karlovarského kraje.</span>
     </div>
   </div>
-
-  <!-- FOOTER -->
-  <div style="background:#04060c;color:#fff;margin-top:80px;border-top:1px solid rgba(255,255,255,.08);">
-    <div class="pad-m" style="max-width:1280px;margin:0 auto;padding:72px 34px 40px;">
-      <div class="grid-m1" style="display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;">
-        <div>
-          <img src="assets/logo-ondark.png" alt="KANOV" style="height:32px;display:block;margin-bottom:20px;">
-          <p style="font-size:14px;line-height:1.7;color:#8a90a0;max-width:300px;">Inovační infrastruktura Karlovarského kraje. Prostory k pronájmu, digitální hub a podpora startupů ve dvou městech kraje.</p>
-        </div>
-        <div>
-          <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6b7180;text-transform:uppercase;margin-bottom:16px;">Web</div>
-          <div style="display:flex;flex-direction:column;gap:11px;font-size:14px;color:#c4c9d4;">
-            <a href="prostory.html">Pronájem prostor</a><a href="startupy.html">Startupy &amp; studenti</a><a href="inovace.html">Inovace &amp; hub</a><a href="o-nas.html">O nás</a><a href="kontakt.html">Kontakt</a>
-          </div>
-        </div>
-        <div>
-          <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6b7180;text-transform:uppercase;margin-bottom:16px;">Pobočky</div>
-          <div style="display:flex;flex-direction:column;gap:11px;font-size:14px;color:#c4c9d4;">
-            <span>Karlovy Vary — centrála</span><span>Cheb</span>
-          </div>
-        </div>
-        <div>
-          <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6b7180;text-transform:uppercase;margin-bottom:16px;">Kontakt</div>
-          <div style="display:flex;flex-direction:column;gap:11px;font-size:14px;color:#c4c9d4;">
-            <span>Závodní 278, 360 18 Karlovy Vary</span><a href="mailto:info@kanov.cz">info@kanov.cz</a><span>www.kanov.cz</span>
-          </div>
-          <div style="display:flex;gap:6px;font-family:'Space Mono',monospace;font-size:12px;font-weight:700;margin-top:18px;"><span style="color:#fff;">CZ</span><span style="color:#5a6070;">DE</span><span style="color:#5a6070;">EN</span></div>
-        </div>
-      </div>
-      <div style="border-top:1px solid rgba(255,255,255,.08);margin-top:48px;padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12.5px;color:#6b7180;">
-        <span>© 2026 Podnikatelský inkubátor KANOV</span>
-        <span>Posilujeme inovační potenciál Karlovarského kraje.</span>
-      </div>
-    </div>
-  </div>
-
 </div>
 
 <script>
 (function(){
-  document.addEventListener('pointermove', function(e){
-    var t = e.target;
-    var el = t && t.closest ? t.closest('.gcard-d,.glass-glare') : null;
-    if(!el) return;
-    var r = el.getBoundingClientRect();
-    el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-    el.style.setProperty('--my', (e.clientY - r.top) + 'px');
-  }, {passive:true});
+  document.addEventListener('pointermove',function(e){
+    var el=e.target&&e.target.closest?e.target.closest('.gcard-l,.gcard-d,.glass-glare'):null;
+    if(!el)return;
+    var r=el.getBoundingClientRect();
+    el.style.setProperty('--mx',(e.clientX-r.left)+'px');
+    el.style.setProperty('--my',(e.clientY-r.top)+'px');
+  },{passive:true});
 })();
 </script>
-
 </body>
 </html>
