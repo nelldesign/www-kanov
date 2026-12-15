@@ -22,8 +22,15 @@ p{font-weight:400;}
 [style*="Space Mono"]{font-family:'Barlow Condensed',sans-serif !important;font-weight:600 !important;letter-spacing:.18em !important;}
 
 /* NAV links — light version */
-.nlink-l{position:relative;color:#2a3548;font-weight:600;font-size:14px;transition:color .2s;}
-.nlink-l:hover{color:#000;}
+.nlink-l{position:relative;color:#0b1626;font-weight:700;font-size:16px;transition:color .2s;}
+.nlink-l:hover{color:#CD071E;}
+
+/* Skleněný panel + zaslesknutí při načtení */
+.nav-glass{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(250,252,255,.94),rgba(228,235,245,.88)) !important;}
+.nav-glass::after{content:"";position:absolute;top:-30%;left:-35%;width:20%;height:160%;pointer-events:none;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.0) 8%,rgba(255,255,255,.95) 50%,rgba(255,255,255,0) 92%,transparent);box-shadow:0 0 40px 14px rgba(255,255,255,.55);animation:glassGlint 2.2s cubic-bezier(.4,.1,.2,1) .7s 1 both;}
+.nav-glass:hover::after{animation:glassGlint 1.6s cubic-bezier(.4,.1,.2,1) 0s 1 both;}
+@keyframes glassGlint{0%{left:-35%;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:120%;opacity:0}}
+.nav-glass > *{position:relative;z-index:2;}
 /* NAV links — dark version */
 .nlink-d{position:relative;color:#c4c9d4;font-weight:600;font-size:14px;transition:color .2s;}
 .nlink-d:hover{color:#fff;}
@@ -90,7 +97,7 @@ p{font-weight:400;}
      NAV — bílé frosted sklo
 ═══════════════════════════════════════════════════ -->
 <div style="position:sticky;top:0;z-index:200;padding:14px 22px 0;background:transparent;">
-  <div class="pad-m" style="max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 24px;background:rgba(255,255,255,.72);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(255,255,255,.95);box-shadow:0 8px 32px -12px rgba(20,40,70,.18),inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(20,40,70,.06);">
+  <div class="pad-m nav-glass" style="max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 24px;background:rgba(255,255,255,.72);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(255,255,255,.95);box-shadow:0 8px 32px -12px rgba(20,40,70,.18),inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(20,40,70,.06);">
     <a href="index.html"><img src="assets/logo-onlight.png" alt="KANOV — Podnikatelský inkubátor" style="height:30px;display:block;"></a>
     <div class="hide-m" style="display:flex;align-items:center;gap:28px;">
       <a class="nlink-l" href="o-nas.html">O nás</a>
@@ -101,7 +108,7 @@ p{font-weight:400;}
     </div>
     <div style="display:flex;align-items:center;gap:14px;">
       <div class="hide-m" style="display:flex;gap:6px;font-family:'Space Mono',monospace;font-size:12px;font-weight:700;">
-        <span style="color:#15233a;">CZ</span><span style="color:#aab6c6;">DE</span><span style="color:#aab6c6;">EN</span>
+        <span style="color:#0b1626;">CZ</span><span style="color:#5d6b80;">DE</span><span style="color:#5d6b80;">EN</span>
       </div>
       <a class="btn-red" href="kontakt.html" style="padding:11px 20px;font-size:14px;">Domluvit prohlídku</a>
     </div>
@@ -120,7 +127,7 @@ p{font-weight:400;}
     <div style="position:absolute;inset:0;background:radial-gradient(circle at 78% 8%,rgba(80,140,220,.18),transparent 48%);"></div>
     <!-- hero text -->
     <div class="pad-m" style="position:absolute;left:0;right:0;bottom:190px;max-width:1280px;margin:0 auto;padding:0 34px;">
-      <p style="font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.2em;color:#CD071E;margin:0 0 20px;text-transform:uppercase;">Podnikatelský inkubátor · Karlovarský kraj</p>
+      <div style="display:inline-flex;align-items:center;gap:12px;background:rgba(8,11,18,.55);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.22);border-left:3px solid #e21330;padding:9px 18px;margin:0 0 22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18);"><span style="font-family:'Space Mono',monospace;color:#fff;text-transform:uppercase;">Podnikatelský inkubátor · Karlovarský kraj</span></div>
       <h1 class="hero-h1" style="font-family:'Klavika','Saira Semi Condensed','Saira',sans-serif;font-weight:800;font-size:76px;line-height:.97;letter-spacing:-.03em;margin:0;max-width:860px;color:#fff;">Prostor, kde z myšlenek<br>rostou <span style="color:#ff3b54;">inovace</span>.</h1>
       <p style="font-size:18px;line-height:1.62;color:#aab0bd;margin:26px 0 34px;max-width:520px;">Prosklené kanceláře a haly k pronájmu, digitální hub a podpora startupů — v Karlových Varech a v Chebu.</p>
       <div style="display:flex;gap:14px;flex-wrap:wrap;">
